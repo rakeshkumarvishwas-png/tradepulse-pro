@@ -11,7 +11,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  const isLocal = url.origin === self.location.origin && url.pathname.includes('/TradePulse/');
+  const isLocal = url.origin === self.location.origin && url.href.startsWith(self.registration.scope);
   const isCdn = CDN_HOSTS.some((h) => url.hostname === h);
   if (isLocal) {
     e.respondWith(fetch(e.request).then((res) => {
